@@ -1,0 +1,63 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+    ],
+  },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/pointfreeco/TCA26",
+      "version": {
+        "branch": "main",
+      },
+    },
+  ],
+  "files": [
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/TCA26StuckSplashRepro.app", "id": "D53AE24130C06818008334AD", "type": "wrapper.application", "index": false },
+      ],
+    },
+    { "kind": "folder", "path": "Sources", "target-membership": [ "TCA26StuckSplashRepro" ] },
+  ],
+  "targets": [
+    {
+      "name": "TCA26StuckSplashRepro",
+      "id": "D53AE24030C06818008334AD",
+      "product": "Products/TCA26StuckSplashRepro.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+      ],
+      "package-product-members": [
+        {
+          "package": "TCA26",
+          "product-name": "ComposableArchitecture",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+        "PRODUCT_BUNDLE_IDENTIFIER": "mn.dro.TCA26StuckSplashRepro",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "IPHONEOS_DEPLOYMENT_TARGET": "18.0",
+    "SDKROOT": "iphoneos",
+    "SWIFT_VERSION": "6.0",
+  },
+}
